@@ -15,22 +15,17 @@ app.use(express.json());
 // Database Connection
 connectDB();
 
-// Root route
-app.get("/", (req, res) => {
-  res.send(
-    'Welcome to Polling API! Visit <a href="/api-docs" target="_blank">Swagger Docs</a> to explore endpoints.'
-  );
-});
-
 // Routes
 app.use("/api", pollRoutes);
 
 // Swagger Docs
-// Make sure swaggerSpec.servers points to live URL for Render
-if (swaggerSpec && swaggerSpec.servers) {
-  swaggerSpec.servers = [{ url: `https://polling-api-rnnz.onrender.com` }];
-}
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.get("/", (req, res) => {
+  res.send(
+    'Welcome to Polling API! Visit <a href="/api-docs">Swagger Docs</a> to explore endpoints.'
+  );
+});
 
 // Error Handler
 app.use(errorHandler);
